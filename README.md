@@ -20,20 +20,38 @@ I'm a DevOps engineer in Karachi, Pakistan. I run production APIs on Kubernetes,
 </picture>
 </p>
 
-## ⚓ In production
+<h3>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/head-production-mobile.svg">
+  <img src="assets/head-production.svg" width="100%" alt="In production">
+</picture>
+</h3>
 
-- **EMS backend on k3s.** I moved it off Docker Swarm. It scales from 3 to 6 pods on CPU and sits behind a Cloudflare Tunnel, so the server has no public IP.
-- **Deploys nobody notices.** I sent 877 health checks through a live rolling update and none failed. If a rollout does break, the deploy script rolls it back.
-- **Alerts before complaints.** Grafana Cloud watches the cluster and 12 alerts go to Slack. I traced one 9-minute outage to database calls that had no timeout.
-- **Plug Agent, in progress.** I'm rebuilding it on a two-node k3s cluster, with its dashboards and alert rules kept in git.
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/autoscale-mobile.svg">
+  <img src="assets/autoscale.svg" width="100%" alt="Illustration of autoscaling: CPU climbs past the 65 percent target, the cluster grows from 3 to 6 pods, a Slack alert fires, then it scales back down.">
+</picture>
+</p>
+
+That's how the EMS backend at MadsGency handles a CPU spike. I moved it from Docker Swarm to k3s, behind a Cloudflare Tunnel, so the server has no public IP.
+
+- **Deploys nobody notices.** I sent 877 health checks through a live rolling update and none failed. If a rollout breaks, the deploy script rolls it back.
+- **Alerts before complaints.** 12 Grafana alerts go to Slack. I traced one 9-minute outage to database calls that had no timeout.
+- **Next up: Plug Agent.** I'm rebuilding it on a two-node k3s cluster, with its dashboards and alert rules kept in git.
 
 <details>
-<summary><b>Open the Grafana dashboard</b></summary>
+<summary><b>Open the real Grafana dashboard</b></summary>
 <br>
 <img src="assets/grafana-cluster.png" width="100%" alt="Grafana overview of the EMS cluster: 1 node ready, 16 pods running, no restarts, no OOM-killed pods, with CPU, memory, disk and network graphs.">
 </details>
 
-## 🔁 How I ship
+<h3>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/head-ship-mobile.svg">
+  <img src="assets/head-ship.svg" width="100%" alt="How I ship">
+</picture>
+</h3>
 
 <p>
 <picture>
@@ -42,36 +60,46 @@ I'm a DevOps engineer in Karachi, Pakistan. I run production APIs on Kubernetes,
 </picture>
 </p>
 
-## 📦 Projects
+<h3>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/head-projects-mobile.svg">
+  <img src="assets/head-projects.svg" width="100%" alt="Projects">
+</picture>
+</h3>
 
 <p>
 <a href="https://github.com/muhammad-hussian-zahid/security-platform"><picture>
   <source media="(max-width: 600px)" srcset="assets/project-security-mobile.svg">
-  <img src="assets/project-security.svg" width="100%" alt="Security Platform: multi-cloud governance on AWS and Azure">
+  <img src="assets/project-security.svg" width="100%" alt="Security Platform: finds cloud risk, prices it in dollars and blocks bad deploys. 12,608 checks run, 7 deploys blocked, 2 IAM chains fixed.">
 </picture></a>
 </p>
 
-Scans AWS and Azure, puts a dollar value on each risk and blocks insecure deployments before they ship. It ran 12,608 Prowler checks, its policy gates stopped 7 deployments, and my IAM scripts found 2 privilege-escalation chains, both now fixed. **[See the code](https://github.com/muhammad-hussian-zahid/security-platform)**
+**[Security Platform](https://github.com/muhammad-hussian-zahid/security-platform)** scans AWS and Azure with Prowler, ScoutSuite and Cloud Custodian. OPA and Sentinel policies stop insecure deployments before they ship.
 
 <p>
 <a href="https://github.com/muhammad-hussian-zahid/Wanderlust-DevOps-Portfolio"><picture>
   <source media="(max-width: 600px)" srcset="assets/project-wanderlust-mobile.svg">
-  <img src="assets/project-wanderlust.svg" width="100%" alt="Wanderlust: DevSecOps and GitOps pipeline">
+  <img src="assets/project-wanderlust.svg" width="100%" alt="Wanderlust: a full DevSecOps pipeline that needs no cloud account. Build, scan, quality, push, sync, run.">
 </picture></a>
 </p>
 
-A full DevSecOps pipeline for a MERN app that runs inside one GitHub Codespace, with no cloud account. Jenkins scans, builds and pushes the images, then Argo CD syncs them to Kubernetes. Adapted from the open-source [Wanderlust Mega Project](https://github.com/DevMadhup/Wanderlust-Mega-Project) by DevMadhup. **[See the code](https://github.com/muhammad-hussian-zahid/Wanderlust-DevOps-Portfolio)**
+**[Wanderlust](https://github.com/muhammad-hussian-zahid/Wanderlust-DevOps-Portfolio)** runs a MERN app from commit to Kubernetes inside one GitHub Codespace. Adapted from the open-source [Wanderlust Mega Project](https://github.com/DevMadhup/Wanderlust-Mega-Project) by DevMadhup.
 
 <p>
 <a href="https://github.com/muhammad-hussian-zahid/careslot"><picture>
   <source media="(max-width: 600px)" srcset="assets/project-careslot-mobile.svg">
-  <img src="assets/project-careslot.svg" width="100%" alt="CareSlot: clinic booking, tested on every push">
+  <img src="assets/project-careslot.svg" width="100%" alt="CareSlot: clinic booking that refuses to double-book a doctor. Every push runs pytest, lint, type checks and a build.">
 </picture></a>
 </p>
 
-Clinic booking for patients, doctors and admins, built with Next.js and FastAPI. It protects against double booking and keeps login tokens out of the browser's JavaScript. **[See the code](https://github.com/muhammad-hussian-zahid/careslot)**
+**[CareSlot](https://github.com/muhammad-hussian-zahid/careslot)** serves patients, doctors and admins with Next.js and FastAPI, and keeps login tokens out of the browser's JavaScript.
 
-## 🏗️ The container yard
+<h3>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/head-tools-mobile.svg">
+  <img src="assets/head-tools.svg" width="100%" alt="Toolbox">
+</picture>
+</h3>
 
 <p>
 <picture>
@@ -80,14 +108,23 @@ Clinic booking for patients, doctors and admins, built with Next.js and FastAPI.
 </picture>
 </p>
 
-## 🧭 Logbook
+<h3>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/head-route-mobile.svg">
+  <img src="assets/head-route.svg" width="100%" alt="The route so far">
+</picture>
+</h3>
 
-| Role or qualification | When |
-|---|---|
-| **DevOps Engineer**, MadsGency | Nov 2026 to present |
-| **Cloud & DevOps Intern**, Al Nafi Cloud ([letter](https://hussain-puce.vercel.app/docs/alnafi-internship-letter.pdf)) | Jan 2025 to Jan 2026 |
-| **Diploma in AI Operations**, EduQual RQF Level 6, 90% | Aug 2024 to Jul 2026 |
-| **Intermediate in Computer Science**, 87.55%, 7th position in the board | Jul 2022 to Jul 2024 |
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/route-mobile.svg">
+  <img src="assets/route.svg" width="100%" alt="Career route: Intermediate in Computer Science, 2022 to 2024, 87.55%, 7th in the board. Diploma in AI Operations, 2024 to 2026, EduQual Level 6, 90%. Cloud and DevOps Intern at Al Nafi Cloud, 2025 to 2026. DevOps Engineer at MadsGency, Nov 2026 to now.">
+</picture>
+</p>
+
+<p align="center">
+  Hiring, or stuck on a cluster? <a href="mailto:muhammadhussainzahid2005@gmail.com"><b>Send me an email</b></a> or read my <a href="https://hussain-puce.vercel.app/docs/alnafi-internship-letter.pdf">internship letter</a>.
+</p>
 
 <p>
 <img src="assets/footer.svg" width="100%" alt="A small container ship sails across the sea at sunset">
